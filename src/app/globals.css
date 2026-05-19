@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================================
+   Theme variables — Gemini / Apple / Linear inspired
+   Default is LIGHT mode (no .dark class on <html>).
+   ========================================================================= */
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 0 0% 100%;
+    --foreground: 224 22% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 22% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 22% 12%;
+
+    /* Brand — refined slate blue → indigo → teal (no pink) */
+    --brand-1: 221 83% 58%;
+    --brand-2: 243 65% 62%;
+    --brand-3: 187 76% 48%;
+
+    --primary: 221 83% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 224 22% 12%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 243 65% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 221 83% 58%;
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    /* Surfaces */
+    --background: 240 12% 5%;        /* #0b0b0f */
+    --foreground: 0 0% 98%;
+
+    --card: 240 10% 8%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Brand */
+    --brand-1: 221 88% 64%;
+    --brand-2: 243 70% 68%;
+    --brand-3: 187 80% 52%;
+
+    --primary: 221 88% 64%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 6% 14%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 6% 14%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 243 70% 68%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 6% 16%;
+    --input: 240 6% 16%;
+    --ring: 221 88% 64%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    transition:
+      background-color 400ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+
+  /* Modern minimal scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/40;
+  }
+}
+
+@layer components {
+  /* Glassmorphism surfaces */
+  .glass {
+    @apply bg-white/60 dark:bg-white/[0.03] backdrop-blur-xl
+           border border-white/40 dark:border-white/[0.06];
+  }
+
+  .glass-strong {
+    @apply bg-white/80 dark:bg-white/[0.05] backdrop-blur-2xl
+           border border-white/50 dark:border-white/[0.08];
+  }
+
+  /* Section wrapper for consistent spacing */
+  .section {
+    @apply relative scroll-mt-24 py-24 md:py-32;
+  }
+
+  /* Animated gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-brand-gradient
+           bg-[length:200%_auto] animate-gradient-x;
+  }
+
+  /* Soft gradient border card */
+  .gradient-border {
+    position: relative;
+    background-clip: padding-box;
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--brand-1) / 0.45),
+      hsl(var(--brand-2) / 0.4),
+      hsl(var(--brand-3) / 0.45)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Section heading */
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-border
+           bg-secondary/60 px-3 py-1 text-xs font-medium text-muted-foreground
+           backdrop-blur;
+  }
+
+  /* Subtle dotted background pattern */
+  .pattern-dots {
+    background-image: radial-gradient(
+      circle,
+      hsl(var(--muted-foreground) / 0.15) 1px,
+      transparent 1px
+    );
+    background-size: 24px 24px;
+  }
+
+  /* Grid pattern (Linear inspired) */
+  .pattern-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar in horizontal scroll containers if needed */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Text balance helper */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
